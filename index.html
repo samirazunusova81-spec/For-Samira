@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0d0b1e" />
+  <title>Одна маленькая история для Самиры</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Игровой 2D мир -->
+    <canvas id="worldCanvas"></canvas>
+
+    <!-- Верхняя панель управления звуком -->
+    <header class="top-bar">
+      <div class="story-progress" id="progressDots" aria-hidden="true">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+
+      <button id="soundToggle" class="icon-btn" aria-label="Включить или выключить звук" title="Звук">
+        <svg id="iconSoundOff" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <svg id="iconSoundOn" class="hidden" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- СЦЕНА 1: ВХОД -->
+    <section id="scene1" class="scene active">
+      <div class="glass-card intro-card">
+        <h1 class="title">Привет, Самира</h1>
+        <p class="subtitle">
+          Я знаю, что мы почти незнакомы. Но я хотел оставить тебе кое-что необычное.
+        </p>
+        <button id="btnStart" class="primary-btn">
+          <span>Открыть маленькую историю</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- СЦЕНА 2: ПУТЕШЕСТВИЕ -->
+    <section id="scene2" class="scene">
+      <div class="journey-overlay">
+        <div class="quote-box" id="journeyQuoteBox">
+          <p id="journeyText" class="journey-text"></p>
+        </div>
+
+        <div class="journey-controls">
+          <p class="hint-text" id="journeyHint">Нажимай «Идти дальше» или коснись экрана, чтобы сделать шаг</p>
+          <button id="btnStep" class="secondary-btn">
+            <span id="btnStepLabel">Идти дальше</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- СЦЕНА 3: ГЛАВНОЕ ПОСЛАНИЕ -->
+    <section id="scene3" class="scene">
+      <div class="glass-card message-card">
+        <div class="ornament">✦</div>
+        <p class="main-message">
+          Самира, я не собираюсь навязываться или мешать тебе. Я просто хотел немного познакомиться. Если ты не хочешь общаться, я уважаю твоё решение. И не хочу, чтобы ты чувствовала себя обязанной отвечать мне.
+        </p>
+        <button id="btnToFinale" class="secondary-btn">
+          <span>Посмотреть на небо дальше</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- СЦЕНА 4: НЕОБЫЧНЫЙ ФИНАЛ -->
+    <section id="scene4" class="scene">
+      <div class="finale-layout">
+        <div class="finale-texts">
+          <p id="finaleLine1" class="finale-quote">
+            Не каждая история должна продолжаться, чтобы остаться красивой.
+          </p>
+          <p id="finaleLine2" class="finale-wishes">
+            Береги себя, Самира. Пусть у тебя всё будет хорошо. Спасибо, что заглянула в этот маленький мир.
+          </p>
+        </div>
+
+        <button id="btnFinish" class="primary-btn finish-btn">
+          <span>Завершить историю</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- СЦЕНА 5: ТЕМНЫЙ ЭКРАН И ОДНА ЗВЕЗДА -->
+    <section id="scene5" class="scene ending-void" aria-hidden="true"></section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
